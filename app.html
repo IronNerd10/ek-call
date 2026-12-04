@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ek Call · Dispatcher dashboard (prototype)</title>
+  <meta name="description" content="Ek Call dispatcher dashboard: a simulated Bangla voice call turns a farmer's harvest into a confirmed buyer and truck. Static Round 1 prototype.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Ek Call home">
+      <span class="brand-mark">এক</span>
+      <span class="brand-name">Ek Call <span class="bn">এক কল</span></span>
+    </a>
+    <span class="chip">Bogura · Shibganj · Potato pilot</span>
+    <span class="chip sim">Prototype · simulated data</span>
+    <nav class="tabs" role="tablist">
+      <button class="tab" role="tab" data-view="live" aria-selected="true">Live call</button>
+      <button class="tab" role="tab" data-view="listings" aria-selected="false">Listings</button>
+      <button class="tab" role="tab" data-view="network" aria-selected="false">Network</button>
+      <button class="tab" role="tab" data-view="impact" aria-selected="false">Impact</button>
+    </nav>
+    <span class="today">Wed 27 Jan 2027</span>
+  </header>
+
+  <main>
+    <!-- ================= LIVE CALL ================= -->
+    <section class="view" id="view-live">
+      <div class="controls">
+        <button class="btn primary" id="play">▶ Play simulated call</button>
+        <button class="btn" id="step" title="Advance one step">Step ›</button>
+        <button class="btn" id="reset">Reset</button>
+        <label class="toggle"><input type="checkbox" id="fast"> 2× speed</label>
+        <label class="toggle"><input type="checkbox" id="showEn" checked> English subtitles</label>
+        <span class="spacer"></span>
+        <span class="small muted" id="phaseLabel">Waiting for a call</span>
+        <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+      </div>
+
+      <div class="live-grid">
+        <!-- Phone -->
+        <div class="card phone">
+          <div class="dir" id="dir">Ek Call line</div>
+          <div class="avatar" id="avatar">☎</div>
+          <div class="who" id="whoName">No active call</div>
+          <div class="who-sub" id="whoSub">Farmers call from any phone</div>
+          <div class="num tnum" id="whoNum">09xx-xxx-xxx</div>
+          <div class="call-state" id="callState"><span class="dot"></span><span id="callStateText">Idle</span></div>
+          <div class="timer tnum" id="timer">0:00</div>
+          <div class="wave" id="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="keypad" id="keypad">
+            <div class="key">1</div><div class="key">2</div><div class="key">3</div>
+            <div class="key">4</div><div class="key">5</div><div class="key">6</div>
+            <div class="key">7</div><div class="key">8</div><div class="key">9</div>
+            <div class="key">*</div><div class="key">0</div><div class="key">#</div>
+          </div>
+          <div class="key-legend"><span class="bn">১ = ঠিক আছে · ২ = ভুল</span><br>1 = correct · 2 = wrong</div>
+          <div class="queue">
+            <div class="eyebrow">In queue</div>
+            <div class="queue-item"><span>Jamal Uddin · Pirob</span><span class="faint">waiting</span></div>
+            <div class="queue-item"><span>Rokeya Khatun · Raynagar</span><span class="faint">callback</span></div>
+          </div>
+        </div>
+
+        <!-- Transcript -->
+        <div class="card">
+          <div class="card-h">
+            <h2>Call transcript <span class="faint small" style="font-weight:500">· Bangla speech → text</span></h2>
+            <span class="chip" id="callLabel">—</span>
+          </div>
+          <div class="transcript" id="transcript">
+            <div class="empty" id="empty">
+              <div>
+                <div class="big">Press “Play simulated call”</div>
+                <div class="small">A farmer in Mokamtola calls to sell 60 maunds of potato.<br>Watch the call become a confirmed buyer and truck.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Listing + match -->
+        <div class="stack">
+          <div class="card">
+            <div class="card-h">
+              <h3>Listing <span class="faint small" id="listingId" style="font-weight:500"></span></h3>
+              <span class="state wait" id="listingState">waiting</span>
+            </div>
+            <div class="card-b slots" id="slots"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-h">
+              <h3>Match</h3>
+              <span class="state wait" id="matchState">not started</span>
+            </div>
+            <div class="card-b">
+              <div class="sub-h"><b>Pooled truckload</b><span class="small muted tnum" id="poolTotal">0 / 11,000 kg</span></div>
+              <div class="pool-bar" id="poolBar"></div>
+              <div class="pool-legend" id="poolLegend"></div>
+
+              <div class="sub-h"><b>Buyers nearby</b><span class="small muted">ranked by price, then distance</span></div>
+              <div class="cands" id="traders"><div class="small faint">Appears after the listing is confirmed</div></div>
+
+              <div class="sub-h"><b>Trucks</b><span class="small muted">capacity ≥ load, free on date</span></div>
+              <div class="cands" id="trucks"><div class="small faint">Appears after a buyer accepts</div></div>
+
+              <div class="sub-h"><b>Fees</b><span class="small muted">farmer pays nothing</span></div>
+              <div class="fees" id="fees">
+                <div><span>Farmer</span><span class="free">Tk 0</span></div>
+                <div><span>Buyer (1% of sale)</span><span class="tnum" id="feeBuyer">—</span></div>
+                <div><span>Truck booking</span><span class="tnum" id="feeTruck">—</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-h"><h3>Loop timeline</h3><span class="small muted tnum" id="loopClock"></span></div>
+            <div class="card-b">
+              <ul class="timeline" id="timeline"></ul>
+              <div class="closed" id="closed">✓ Loop closed: 4 farmers · 1 buyer · 1 truck</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LISTINGS ================= -->
+    <section class="view" id="view-listings" hidden>
+      <div class="section-h">
+        <h2>Listings this week · Shibganj</h2>
+        <div class="legend"><span><i style="background:#2C7A58"></i>Farmer lot</span><span><i style="background:#D99A1E"></i>Buyer</span><span><i style="background:#2B679A"></i>Truck</span><span><i style="background:#1C2420"></i>Mahasthan haat</span></div>
+      </div>
+      <div class="two">
+        <div class="card"><div class="card-h"><h3>Map</h3><span class="small muted">Positions approximate · simulated</span></div><div id="map"></div></div>
+        <div class="card">
+          <div class="card-h"><h3>Open and matched lots</h3><span class="small muted" id="lotCount"></span></div>
+          <div style="overflow-x:auto">
+            <table>
+              <thead><tr><th>Lot</th><th>Farmer</th><th>Crop · qty</th><th>Ready</th><th>Status</th></tr></thead>
+              <tbody id="lotRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= NETWORK ================= -->
+    <section class="view" id="view-network" hidden>
+      <div class="section-h"><h2>Buyers</h2><span class="small muted">Only traders with a valid trade licence are listed</span></div>
+      <div class="grid4" id="traderCards"></div>
+      <div class="section-h" style="margin-top:28px"><h2>Trucks</h2><span class="small muted">Drivers confirm by pressing 1 on any phone</span></div>
+      <div class="grid4" id="truckCards"></div>
+      <div class="section-h" style="margin-top:28px"><h2>Field agent</h2><span class="small muted">One person on the ground: onboarding, vouching, pooling</span></div>
+      <div class="grid4">
+        <div class="card person">
+          <div class="top"><div class="ini" style="background:#1C2420">S</div><div><div class="name">Sabbir Hossain</div><div class="role">Field agent · Mahasthan haat</div></div></div>
+          <dl><dt>Farmers onboarded</dt><dd class="tnum">46</dd><dt>Lots checked</dt><dd class="tnum">31</dd><dt>Haat days</dt><dd>Sat · Tue</dd></dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= IMPACT ================= -->
+    <section class="view" id="view-impact" hidden>
+      <div class="card sdg" style="margin-bottom:16px">
+        <div class="sdg-badge"><div><b>2.3</b>SDG</div></div>
+        <div>
+          <div class="eyebrow">Registered target</div>
+          <div style="font-size:18px;font-weight:650;margin:2px 0 4px">SDG 2.3: Double the productivity and incomes of small-scale food producers, including through access to markets</div>
+          <div class="small muted">Indicator 2.3.2 baseline for Bangladesh: US$545.96 (2017 PPP) average annual income of small-scale food producers, 2020 (GED SDGs Progress Report 2025). Secondary: 12.3 food loss, 2.c market information.</div>
+        </div>
+      </div>
+      <div class="note" style="margin-bottom:16px">Pilot targets for Jan–Mar 2027, not results. Every metric is logged automatically by the call system, so the pilot report is a database export.</div>
+      <div class="grid3" id="kpis"></div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <span>Ek Call · Team We_larping · Aethermind 2026 · Agriculture track</span>
+    <span>Round 1 static prototype: no backend, all data simulated. Voice agent and matching engine are built from 11 Dec 2026.</span>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
