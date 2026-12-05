@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn" data-lang="bn">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ek Call · Dispatcher dashboard (prototype)</title>
-  <meta name="description" content="Ek Call dispatcher dashboard: a simulated Bangla voice call turns a farmer's harvest into a confirmed buyer and truck. Static Round 1 prototype.">
+  <title>এক কল · Ek Call — dispatcher prototype</title>
+  <meta name="description" content="Ek Call dispatcher prototype: a simulated Bangla voice call becomes a confirmed buyer and truck. Field agents add lots, buyers post demands, lots are pooled into full trucks. Static Round 1 prototype, simulated data.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/i18n.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -17,40 +18,44 @@
       <span class="brand-mark">এক</span>
       <span class="brand-name">Ek Call <span class="bn">এক কল</span></span>
     </a>
-    <span class="chip">Bogura · Shibganj · Potato pilot</span>
-    <span class="chip sim">Prototype · simulated data</span>
+    <span class="chip hide-sm"><span lang="bn">বগুড়া · শিবগঞ্জ · আলু পাইলট</span><span lang="en">Bogura · Shibganj · Potato pilot</span></span>
+    <span class="chip sim"><span lang="bn">প্রোটোটাইপ · সিমুলেটেড তথ্য</span><span lang="en">Prototype · simulated data</span></span>
     <nav class="tabs" role="tablist">
-      <button class="tab" role="tab" data-view="live" aria-selected="true">Live call</button>
-      <button class="tab" role="tab" data-view="listings" aria-selected="false">Listings</button>
-      <button class="tab" role="tab" data-view="network" aria-selected="false">Network</button>
-      <button class="tab" role="tab" data-view="impact" aria-selected="false">Impact</button>
+      <button class="tab" role="tab" data-view="live"><span lang="bn">লাইভ কল</span><span lang="en">Live call</span></button>
+      <button class="tab" role="tab" data-view="listings"><span lang="bn">লট ও মানচিত্র</span><span lang="en">Lots &amp; map</span></button>
+      <button class="tab" role="tab" data-view="demand"><span lang="bn">ক্রেতার চাহিদা</span><span lang="en">Buyer demand</span></button>
+      <button class="tab" role="tab" data-view="match"><span lang="bn">ট্রাক মিলান</span><span lang="en">Pool &amp; match</span></button>
+      <button class="tab" role="tab" data-view="network"><span lang="bn">নেটওয়ার্ক</span><span lang="en">Network</span></button>
+      <button class="tab" role="tab" data-view="impact"><span lang="bn">প্রভাব</span><span lang="en">Impact</span></button>
     </nav>
-    <span class="today">Wed 27 Jan 2027</span>
+    <div class="top-actions">
+      <button class="btn ghost sm" id="resetDemo" title="Reset demo data"><span lang="bn">↺ ডেমো রিসেট</span><span lang="en">↺ Reset demo</span></button>
+      <button class="btn sm lang-btn" data-lang-toggle>English</button>
+    </div>
   </header>
 
   <main>
     <!-- ================= LIVE CALL ================= -->
     <section class="view" id="view-live">
       <div class="controls">
-        <button class="btn primary" id="play">▶ Play simulated call</button>
-        <button class="btn" id="step" title="Advance one step">Step ›</button>
-        <button class="btn" id="reset">Reset</button>
-        <label class="toggle"><input type="checkbox" id="fast"> 2× speed</label>
-        <label class="toggle"><input type="checkbox" id="showEn" checked> English subtitles</label>
+        <button class="btn primary" id="play"></button>
+        <button class="btn" id="step"><span lang="bn">ধাপ ›</span><span lang="en">Step ›</span></button>
+        <button class="btn" id="reset"><span lang="bn">রিসেট</span><span lang="en">Reset</span></button>
+        <label class="toggle"><input type="checkbox" id="fast"> <span lang="bn">২× গতি</span><span lang="en">2× speed</span></label>
+        <label class="toggle"><input type="checkbox" id="showEn" checked> <span lang="bn">ইংরেজি সাবটাইটেল</span><span lang="en">English subtitles</span></label>
         <span class="spacer"></span>
-        <span class="small muted" id="phaseLabel">Waiting for a call</span>
+        <span class="small muted" id="phaseLabel"></span>
         <div class="progress" aria-hidden="true"><i id="prog"></i></div>
       </div>
 
       <div class="live-grid">
-        <!-- Phone -->
         <div class="card phone">
-          <div class="dir" id="dir">Ek Call line</div>
+          <div class="dir" id="dir"></div>
           <div class="avatar" id="avatar">☎</div>
-          <div class="who" id="whoName">No active call</div>
-          <div class="who-sub" id="whoSub">Farmers call from any phone</div>
+          <div class="who" id="whoName"></div>
+          <div class="who-sub" id="whoSub"></div>
           <div class="num tnum" id="whoNum">09xx-xxx-xxx</div>
-          <div class="call-state" id="callState"><span class="dot"></span><span id="callStateText">Idle</span></div>
+          <div class="call-state" id="callState"><span class="dot"></span><span id="callStateText"></span></div>
           <div class="timer tnum" id="timer">0:00</div>
           <div class="wave" id="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <div class="keypad" id="keypad">
@@ -61,89 +66,142 @@
           </div>
           <div class="key-legend"><span class="bn">১ = ঠিক আছে · ২ = ভুল</span><br>1 = correct · 2 = wrong</div>
           <div class="queue">
-            <div class="eyebrow">In queue</div>
-            <div class="queue-item"><span>Jamal Uddin · Pirob</span><span class="faint">waiting</span></div>
-            <div class="queue-item"><span>Rokeya Khatun · Raynagar</span><span class="faint">callback</span></div>
+            <div class="eyebrow"><span lang="bn">লাইনে অপেক্ষায়</span><span lang="en">In queue</span></div>
+            <div class="queue-item"><span><span lang="bn">জামাল উদ্দিন · পীরব</span><span lang="en">Jamal Uddin · Pirob</span></span><span class="faint"><span lang="bn">অপেক্ষমাণ</span><span lang="en">waiting</span></span></div>
+            <div class="queue-item"><span><span lang="bn">রোকেয়া খাতুন · রায়নগর</span><span lang="en">Rokeya Khatun · Raynagar</span></span><span class="faint"><span lang="bn">কলব্যাক</span><span lang="en">callback</span></span></div>
           </div>
         </div>
 
-        <!-- Transcript -->
         <div class="card">
           <div class="card-h">
-            <h2>Call transcript <span class="faint small" style="font-weight:500">· Bangla speech → text</span></h2>
+            <h2><span lang="bn">কলের লিখিত রূপ</span><span lang="en">Call transcript</span> <span class="faint small" style="font-weight:500">· <span lang="bn">বাংলা কথা → লেখা</span><span lang="en">Bangla speech → text</span></span></h2>
             <span class="chip" id="callLabel">—</span>
           </div>
-          <div class="transcript" id="transcript">
-            <div class="empty" id="empty">
-              <div>
-                <div class="big">Press “Play simulated call”</div>
-                <div class="small">A farmer in Mokamtola calls to sell 60 maunds of potato.<br>Watch the call become a confirmed buyer and truck.</div>
-              </div>
-            </div>
-          </div>
+          <div class="transcript" id="transcript"></div>
         </div>
 
-        <!-- Listing + match -->
         <div class="stack">
           <div class="card">
             <div class="card-h">
-              <h3>Listing <span class="faint small" id="listingId" style="font-weight:500"></span></h3>
-              <span class="state wait" id="listingState">waiting</span>
+              <h3><span lang="bn">লট</span><span lang="en">Listing</span> <span class="faint small" id="listingId" style="font-weight:500"></span></h3>
+              <span class="state wait" id="listingState"></span>
             </div>
             <div class="card-b slots" id="slots"></div>
           </div>
-
           <div class="card">
-            <div class="card-h">
-              <h3>Match</h3>
-              <span class="state wait" id="matchState">not started</span>
-            </div>
+            <div class="card-h"><h3><span lang="bn">মিলান</span><span lang="en">Match</span></h3><span class="state wait" id="matchState"></span></div>
             <div class="card-b">
-              <div class="sub-h"><b>Pooled truckload</b><span class="small muted tnum" id="poolTotal">0 / 11,000 kg</span></div>
+              <div class="sub-h"><b><span lang="bn">একত্র ট্রাকলোড</span><span lang="en">Pooled truckload</span></b><span class="small muted tnum" id="poolTotal"></span></div>
               <div class="pool-bar" id="poolBar"></div>
               <div class="pool-legend" id="poolLegend"></div>
-
-              <div class="sub-h"><b>Buyers nearby</b><span class="small muted">ranked by price, then distance</span></div>
-              <div class="cands" id="traders"><div class="small faint">Appears after the listing is confirmed</div></div>
-
-              <div class="sub-h"><b>Trucks</b><span class="small muted">capacity ≥ load, free on date</span></div>
-              <div class="cands" id="trucks"><div class="small faint">Appears after a buyer accepts</div></div>
-
-              <div class="sub-h"><b>Fees</b><span class="small muted">farmer pays nothing</span></div>
-              <div class="fees" id="fees">
-                <div><span>Farmer</span><span class="free">Tk 0</span></div>
-                <div><span>Buyer (1% of sale)</span><span class="tnum" id="feeBuyer">—</span></div>
-                <div><span>Truck booking</span><span class="tnum" id="feeTruck">—</span></div>
+              <div class="sub-h"><b><span lang="bn">কাছের ক্রেতা</span><span lang="en">Buyers nearby</span></b><span class="small muted"><span lang="bn">দাম, তারপর দূরত্ব</span><span lang="en">ranked by price, then distance</span></span></div>
+              <div class="cands" id="traders"></div>
+              <div class="sub-h"><b><span lang="bn">ট্রাক</span><span lang="en">Trucks</span></b><span class="small muted"><span lang="bn">ধারণক্ষমতা ≥ লোড, ঐ দিন ফাঁকা</span><span lang="en">capacity ≥ load, free on date</span></span></div>
+              <div class="cands" id="trucks"></div>
+              <div class="sub-h"><b><span lang="bn">ফি</span><span lang="en">Fees</span></b><span class="small muted"><span lang="bn">কৃষক কিছুই দেন না</span><span lang="en">farmer pays nothing</span></span></div>
+              <div class="fees">
+                <div><span><span lang="bn">কৃষক</span><span lang="en">Farmer</span></span><span class="free">৳0</span></div>
+                <div><span><span lang="bn">ক্রেতা (বিক্রির ১%)</span><span lang="en">Buyer (1% of sale)</span></span><span class="tnum" id="feeBuyer">—</span></div>
+                <div><span><span lang="bn">ট্রাক বুকিং</span><span lang="en">Truck booking</span></span><span class="tnum" id="feeTruck">—</span></div>
               </div>
             </div>
           </div>
-
           <div class="card">
-            <div class="card-h"><h3>Loop timeline</h3><span class="small muted tnum" id="loopClock"></span></div>
+            <div class="card-h"><h3><span lang="bn">লুপের সময়রেখা</span><span lang="en">Loop timeline</span></h3><span class="small muted tnum" id="loopClock"></span></div>
             <div class="card-b">
               <ul class="timeline" id="timeline"></ul>
-              <div class="closed" id="closed">✓ Loop closed: 4 farmers · 1 buyer · 1 truck</div>
+              <div class="closed" id="closed"><span lang="bn">✓ লুপ সম্পন্ন: ৪ কৃষক · ১ ক্রেতা · ১ ট্রাক</span><span lang="en">✓ Loop closed: 4 farmers · 1 buyer · 1 truck</span></div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= LISTINGS ================= -->
+    <!-- ================= LOTS & MAP ================= -->
     <section class="view" id="view-listings" hidden>
-      <div class="section-h">
-        <h2>Listings this week · Shibganj</h2>
-        <div class="legend"><span><i style="background:#2C7A58"></i>Farmer lot</span><span><i style="background:#D99A1E"></i>Buyer</span><span><i style="background:#2B679A"></i>Truck</span><span><i style="background:#1C2420"></i>Mahasthan haat</span></div>
+      <div class="page-h">
+        <div>
+          <h1><span lang="bn">এ সপ্তাহের লট · শিবগঞ্জ</span><span lang="en">This week’s lots · Shibganj</span></h1>
+          <p class="muted"><span lang="bn">কৃষক নিজে কল করে লট দেন, অথবা হাটে মাঠকর্মী তাঁর হয়ে লিখে দেন।</span><span lang="en">Farmers list lots by calling in, or the field agent enters them at the haat.</span></p>
+        </div>
+        <button class="btn primary" data-open="lot"><span lang="bn">＋ লট যোগ করুন</span><span lang="en">＋ Add a lot</span></button>
       </div>
       <div class="two">
-        <div class="card"><div class="card-h"><h3>Map</h3><span class="small muted">Positions approximate · simulated</span></div><div id="map"></div></div>
         <div class="card">
-          <div class="card-h"><h3>Open and matched lots</h3><span class="small muted" id="lotCount"></span></div>
-          <div style="overflow-x:auto">
+          <div class="card-h"><h3><span lang="bn">মানচিত্র</span><span lang="en">Map</span></h3>
+            <div class="legend"><span><i style="background:#1E5B43"></i><span lang="bn">লট</span><span lang="en">Lot</span></span><span><i style="background:#D99A1E"></i><span lang="bn">ক্রেতা</span><span lang="en">Buyer</span></span><span><i style="background:#2B679A"></i><span lang="bn">ট্রাক</span><span lang="en">Truck</span></span><span><i style="background:#1C2420"></i><span lang="bn">হাট</span><span lang="en">Haat</span></span></div>
+          </div>
+          <div id="map"></div>
+          <div class="small faint" style="padding:8px 16px"><span lang="bn">অবস্থান আনুমানিক · সিমুলেটেড</span><span lang="en">Positions approximate · simulated</span></div>
+        </div>
+        <div class="card">
+          <div class="card-h">
+            <h3><span lang="bn">খোলা ও মিলে যাওয়া লট</span><span lang="en">Open and matched lots</span></h3>
+            <input class="search" id="lotSearch" type="search" data-ph-bn="কৃষক, ইউনিয়ন বা ফসল খুঁজুন…" data-ph-en="Search farmer, union or crop…">
+          </div>
+          <div class="table-wrap">
             <table>
-              <thead><tr><th>Lot</th><th>Farmer</th><th>Crop · qty</th><th>Ready</th><th>Status</th></tr></thead>
+              <thead><tr><th><span lang="bn">লট</span><span lang="en">Lot</span></th><th><span lang="bn">কৃষক</span><span lang="en">Farmer</span></th><th><span lang="bn">ফসল · পরিমাণ</span><span lang="en">Crop · qty</span></th><th><span lang="bn">প্রস্তুত</span><span lang="en">Ready</span></th><th><span lang="bn">অবস্থা</span><span lang="en">Status</span></th></tr></thead>
               <tbody id="lotRows"></tbody>
             </table>
+          </div>
+          <div class="card-f small muted" id="lotCount"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BUYER DEMAND ================= -->
+    <section class="view" id="view-demand" hidden>
+      <div class="page-h">
+        <div>
+          <h1><span lang="bn">ক্রেতার চাহিদা</span><span lang="en">Buyer demand</span></h1>
+          <p class="muted"><span lang="bn">ব্যাপারী, আড়তদার ও হিমাগার জানান কী ফসল, কত, কোন দামে, কবে দরকার। শুধু ট্রেড লাইসেন্স যাচাই করা ক্রেতা।</span><span lang="en">Beparis, aratdars and cold stores post what they need, how much, at what price and by when. Licence-checked buyers only.</span></p>
+        </div>
+        <button class="btn primary" data-open="demand"><span lang="bn">＋ চাহিদা যোগ করুন</span><span lang="en">＋ Add a demand</span></button>
+      </div>
+      <div class="card">
+        <div class="card-h">
+          <h3><span lang="bn">খোলা চাহিদা</span><span lang="en">Open demands</span></h3>
+          <input class="search" id="demandSearch" type="search" data-ph-bn="ক্রেতা বা ফসল খুঁজুন…" data-ph-en="Search buyer or crop…">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th><span lang="bn">ক্রেতা</span><span lang="en">Buyer</span></th><th><span lang="bn">ফসল</span><span lang="en">Crop</span></th><th><span lang="bn">পরিমাণ</span><span lang="en">Quantity</span></th><th><span lang="bn">দাম</span><span lang="en">Offer</span></th><th><span lang="bn">গন্তব্য</span><span lang="en">Destination</span></th><th><span lang="bn">যেদিন দরকার</span><span lang="en">Needed by</span></th><th><span lang="bn">অবস্থা</span><span lang="en">Status</span></th><th></th></tr></thead>
+            <tbody id="demandRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= POOL & MATCH ================= -->
+    <section class="view" id="view-match" hidden>
+      <div class="page-h">
+        <div>
+          <h1><span lang="bn">ট্রাক মিলান</span><span lang="en">Pool &amp; match</span></h1>
+          <p class="muted"><span lang="bn">একটি চাহিদা বেছে নিন, কাছের লট টিক দিন, একটি পূর্ণ ট্রাক বানান। কৃষক, ক্রেতা ও চালক কলে ১ চেপে নিশ্চিত করেন।</span><span lang="en">Pick a demand, tick nearby lots and fill one truck. Farmers, buyer and driver confirm by pressing 1.</span></p>
+        </div>
+      </div>
+      <div class="match-grid">
+        <div class="card">
+          <div class="card-h match-pickers">
+            <label><span class="eyebrow"><span lang="bn">চাহিদা</span><span lang="en">Demand</span></span><select id="demandPick"></select></label>
+            <label><span class="eyebrow"><span lang="bn">ট্রাক</span><span lang="en">Truck</span></span><select id="truckPick"></select></label>
+          </div>
+          <div class="card-b">
+            <div class="note" id="matchNote" hidden></div>
+            <div class="sub-h" style="margin-top:0"><b><span lang="bn">যোগ্য লট</span><span lang="en">Eligible lots</span></b><span class="small muted"><span lang="bn">একই ফসল · তারিখ ±১ দিন · হাট থেকে দূরত্ব অনুযায়ী</span><span lang="en">same crop · date ±1 day · sorted by distance to the haat</span></span></div>
+            <div id="candList" class="cand-list"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3><span lang="bn">হিসাব</span><span lang="en">The numbers</span></h3><span class="state wait" id="loadState"></span></div>
+          <div class="card-b">
+            <div class="sub-h" style="margin-top:0"><b><span lang="bn">ট্রাকে লোড</span><span lang="en">Truck load</span></b><span class="tnum small muted" id="loadText"></span></div>
+            <div class="loadbar"><i id="loadBar"></i><span class="mark85" title="85%"></span></div>
+            <div class="sum" id="sumRows"></div>
+            <button class="btn primary wide" id="confirmMatch"></button>
+            <ul class="timeline mini" id="matchTimeline"></ul>
+            <p class="small faint" style="margin:10px 0 0"><span lang="bn">সিমুলেশন: কোনো আসল কল যায় না। ক্রেতা মাল তোলার সময় কৃষককে সরাসরি টাকা দেন; এক কল টাকা রাখে না।</span><span lang="en">Simulation: no real calls are placed. The buyer pays farmers directly at loading; Ek Call never holds money.</span></p>
           </div>
         </div>
       </div>
@@ -151,15 +209,15 @@
 
     <!-- ================= NETWORK ================= -->
     <section class="view" id="view-network" hidden>
-      <div class="section-h"><h2>Buyers</h2><span class="small muted">Only traders with a valid trade licence are listed</span></div>
+      <div class="section-h"><h2><span lang="bn">ক্রেতা</span><span lang="en">Buyers</span></h2><span class="small muted"><span lang="bn">শুধু বৈধ ট্রেড লাইসেন্সধারী ক্রেতা তালিকায় থাকেন</span><span lang="en">Only traders with a valid trade licence are listed</span></span></div>
       <div class="grid4" id="traderCards"></div>
-      <div class="section-h" style="margin-top:28px"><h2>Trucks</h2><span class="small muted">Drivers confirm by pressing 1 on any phone</span></div>
+      <div class="section-h" style="margin-top:28px"><h2><span lang="bn">ট্রাক</span><span lang="en">Trucks</span></h2><span class="small muted"><span lang="bn">যেকোনো ফোনে ১ চেপে চালক নিশ্চিত করেন</span><span lang="en">Drivers confirm by pressing 1 on any phone</span></span></div>
       <div class="grid4" id="truckCards"></div>
-      <div class="section-h" style="margin-top:28px"><h2>Field agent</h2><span class="small muted">One person on the ground: onboarding, vouching, pooling</span></div>
+      <div class="section-h" style="margin-top:28px"><h2><span lang="bn">মাঠকর্মী</span><span lang="en">Field agent</span></h2><span class="small muted"><span lang="bn">মাঠে একজন: কৃষক যুক্ত করা, লট যাচাই, একত্র করা</span><span lang="en">One person on the ground: onboarding, vouching, pooling</span></span></div>
       <div class="grid4">
         <div class="card person">
-          <div class="top"><div class="ini" style="background:#1C2420">S</div><div><div class="name">Sabbir Hossain</div><div class="role">Field agent · Mahasthan haat</div></div></div>
-          <dl><dt>Farmers onboarded</dt><dd class="tnum">46</dd><dt>Lots checked</dt><dd class="tnum">31</dd><dt>Haat days</dt><dd>Sat · Tue</dd></dl>
+          <div class="top"><div class="ini" style="background:#1C2420">S</div><div><div class="name"><span lang="bn">সাব্বির হোসেন</span><span lang="en">Sabbir Hossain</span></div><div class="role"><span lang="bn">মাঠকর্মী · মহাস্থান হাট</span><span lang="en">Field agent · Mahasthan haat</span></div></div></div>
+          <dl><dt><span lang="bn">যুক্ত কৃষক</span><span lang="en">Farmers onboarded</span></dt><dd class="tnum">46</dd><dt><span lang="bn">যাচাই করা লট</span><span lang="en">Lots checked</span></dt><dd class="tnum">31</dd><dt><span lang="bn">হাটবার</span><span lang="en">Haat days</span></dt><dd><span lang="bn">শনি · মঙ্গল</span><span lang="en">Sat · Tue</span></dd></dl>
         </div>
       </div>
     </section>
@@ -169,22 +227,60 @@
       <div class="card sdg" style="margin-bottom:16px">
         <div class="sdg-badge"><div><b>2.3</b>SDG</div></div>
         <div>
-          <div class="eyebrow">Registered target</div>
-          <div style="font-size:18px;font-weight:650;margin:2px 0 4px">SDG 2.3: Double the productivity and incomes of small-scale food producers, including through access to markets</div>
-          <div class="small muted">Indicator 2.3.2 baseline for Bangladesh: US$545.96 (2017 PPP) average annual income of small-scale food producers, 2020 (GED SDGs Progress Report 2025). Secondary: 12.3 food loss, 2.c market information.</div>
+          <div class="eyebrow"><span lang="bn">নিবন্ধিত লক্ষ্য</span><span lang="en">Registered target</span></div>
+          <div style="font-size:18px;font-weight:650;margin:2px 0 4px"><span lang="bn">এসডিজি ২.৩: ক্ষুদ্র খাদ্য উৎপাদকদের উৎপাদনশীলতা ও আয় দ্বিগুণ করা, বাজারে প্রবেশের সুযোগসহ</span><span lang="en">SDG 2.3: Double the productivity and incomes of small-scale food producers, including through access to markets</span></div>
+          <div class="small muted"><span lang="bn">সূচক ২.৩.২-এর বাংলাদেশ ভিত্তিমান: ক্ষুদ্র খাদ্য উৎপাদকের গড় বার্ষিক আয় US$545.96 (2017 PPP), ২০২০ (GED, এসডিজি অগ্রগতি প্রতিবেদন ২০২৫)। সহায়ক: ১২.৩ খাদ্য অপচয়, ২.সি বাজার তথ্য।</span><span lang="en">Indicator 2.3.2 baseline for Bangladesh: US$545.96 (2017 PPP) average annual income of small-scale food producers, 2020 (GED SDGs Progress Report 2025). Secondary: 12.3 food loss, 2.c market information.</span></div>
         </div>
       </div>
-      <div class="note" style="margin-bottom:16px">Pilot targets for Jan–Mar 2027, not results. Every metric is logged automatically by the call system, so the pilot report is a database export.</div>
+      <div class="note" style="margin-bottom:16px"><span lang="bn">জানু–মার্চ ২০২৭ পাইলটের লক্ষ্যমাত্রা, ফলাফল নয়। প্রতিটি মাপ কল-ব্যবস্থাই স্বয়ংক্রিয়ভাবে লিখে রাখে, তাই পাইলট প্রতিবেদন মানে ডেটাবেস থেকে রপ্তানি।</span><span lang="en">Pilot targets for Jan–Mar 2027, not results. Every metric is logged automatically by the call system, so the pilot report is a database export.</span></div>
       <div class="grid3" id="kpis"></div>
     </section>
   </main>
 
+  <!-- ================= MODALS ================= -->
+  <div class="modal-backdrop" id="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div><div class="eyebrow" id="modalKicker"></div><h2 id="modalTitle"></h2></div>
+        <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      </div>
+      <form id="lotForm" class="form-grid" hidden>
+        <label class="field"><span><span lang="bn">কৃষকের নাম *</span><span lang="en">Farmer name *</span></span><input name="farmer" required maxlength="60" data-ph-bn="যেমন: মনিরুল ইসলাম" data-ph-en="e.g. Monirul Islam"></label>
+        <label class="field"><span><span lang="bn">ইউনিয়ন *</span><span lang="en">Union *</span></span><select name="union" required id="unionSelect"></select></label>
+        <label class="field"><span><span lang="bn">ফসল *</span><span lang="en">Crop *</span></span><select name="crop" required class="cropSelect"></select></label>
+        <div class="field"><span><span lang="bn">পরিমাণ *</span><span lang="en">Quantity *</span></span>
+          <div class="qty-row"><input name="qty" type="number" min="1" step="1" required value="45"><select name="unit"><option value="mon" data-bn="মণ (৪০ কেজি)" data-en="maund (40 kg)"></option><option value="kg" data-bn="কেজি" data-en="kg"></option></select></div>
+        </div>
+        <label class="field"><span><span lang="bn">ফসল তোলার দিন *</span><span lang="en">Harvest date *</span></span><input name="ready" type="date" required value="2027-01-30" min="2027-01-27" max="2027-03-15"></label>
+        <label class="field"><span><span lang="bn">চাওয়া দাম (৳/কেজি)</span><span lang="en">Asking price (Tk/kg)</span></span><input name="price" type="number" min="0" step="0.5" value="12.5"></label>
+        <label class="field"><span><span lang="bn">মোবাইল নম্বর (ঐচ্ছিক)</span><span lang="en">Mobile number (optional)</span></span><input name="phone" type="tel" pattern="01[0-9]{9}" data-ph-bn="01XXXXXXXXX" data-ph-en="01XXXXXXXXX"></label>
+        <label class="field"><span><span lang="bn">কীভাবে এলো</span><span lang="en">Channel</span></span><select name="channel"><option value="agent" data-bn="মাঠকর্মী লিখেছেন" data-en="Entered by field agent"></option><option value="voice" data-bn="কৃষকের ভয়েস কল" data-en="Farmer's voice call"></option></select></label>
+        <p class="small faint span2"><span lang="bn">১ মণ = ৪০ কেজি ধরা হয়েছে (স্থানীয়ভাবে যাচাই করুন)। তথ্য শুধু এই ব্রাউজারে থাকে।</span><span lang="en">1 maund is taken as 40 kg (verify locally). Data stays in this browser only.</span></p>
+        <div class="modal-actions span2"><button type="button" class="btn" data-close><span lang="bn">বাতিল</span><span lang="en">Cancel</span></button><button type="submit" class="btn primary"><span lang="bn">লট সংরক্ষণ করুন</span><span lang="en">Save lot</span></button></div>
+      </form>
+      <form id="demandForm" class="form-grid" hidden>
+        <label class="field"><span><span lang="bn">ক্রেতা / প্রতিষ্ঠান *</span><span lang="en">Buyer / business *</span></span><input name="buyer" required maxlength="60" data-ph-bn="যেমন: সবুজ বাজার" data-ph-en="e.g. Green Bazar"></label>
+        <label class="field"><span><span lang="bn">ধরন</span><span lang="en">Type</span></span><select name="type" id="typeSelect"></select></label>
+        <label class="field"><span><span lang="bn">ফসল *</span><span lang="en">Crop *</span></span><select name="crop" required class="cropSelect"></select></label>
+        <label class="field"><span><span lang="bn">পরিমাণ (কেজি) *</span><span lang="en">Quantity (kg) *</span></span><input name="kg" type="number" min="100" step="100" required value="5000"></label>
+        <label class="field"><span><span lang="bn">প্রস্তাবিত দাম (৳/কেজি) *</span><span lang="en">Offer (Tk/kg) *</span></span><input name="price" type="number" min="1" step="0.5" required value="12.5"></label>
+        <label class="field"><span><span lang="bn">গন্তব্য *</span><span lang="en">Destination *</span></span><input name="dest" required maxlength="60" data-ph-bn="যেমন: যাত্রাবাড়ী, ঢাকা" data-ph-en="e.g. Jatrabari, Dhaka"></label>
+        <label class="field"><span><span lang="bn">যেদিন দরকার *</span><span lang="en">Needed by *</span></span><input name="need" type="date" required value="2027-01-30" min="2027-01-27" max="2027-03-15"></label>
+        <label class="field check"><input name="licence" type="checkbox" checked> <span><span lang="bn">ট্রেড লাইসেন্স যাচাই করা হয়েছে</span><span lang="en">Trade licence checked</span></span></label>
+        <div class="modal-actions span2"><button type="button" class="btn" data-close><span lang="bn">বাতিল</span><span lang="en">Cancel</span></button><button type="submit" class="btn primary"><span lang="bn">চাহিদা সংরক্ষণ করুন</span><span lang="en">Save demand</span></button></div>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <footer class="site">
-    <span>Ek Call · Team We_larping · Aethermind 2026 · Agriculture track</span>
-    <span>Round 1 static prototype: no backend, all data simulated. Voice agent and matching engine are built from 11 Dec 2026.</span>
+    <span>Ek Call · Team We_larping · <span lang="bn">ফারহান লাবিব করিম (লিড) · শরিফ মো. আরেফিন (ডিজাইন ও মাঠকর্মী)</span><span lang="en">Farhan Labib Karim (lead) · Sharif Md. Arefin (design &amp; field agent)</span></span>
+    <span><span lang="bn">রাউন্ড ১ স্ট্যাটিক প্রোটোটাইপ: ব্যাকএন্ড নেই, সব তথ্য সিমুলেটেড। ভয়েস এজেন্ট ও মিলান ইঞ্জিন তৈরি হবে ১১ ডিসেম্বর ২০২৬ থেকে।</span><span lang="en">Round 1 static prototype: no backend, all data simulated. Voice agent and matching engine are built from 11 Dec 2026.</span></span>
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/store.js"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>

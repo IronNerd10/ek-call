@@ -1,93 +1,136 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn" data-lang="bn">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ek Call (এক কল) · Sell your harvest with one phone call</title>
-  <meta name="description" content="Ek Call: Bangladeshi farmers call one number and speak in Bangla. An AI voice agent finds a buyer and a truck, and calls everyone back to confirm. Team We_larping, Aethermind 2026.">
+  <title>এক কল · Ek Call — Sell your harvest with one phone call</title>
+  <meta name="description" content="Ek Call (এক কল): Bangladeshi farmers call one number and speak in Bangla. An AI voice agent finds a buyer and a truck, and calls everyone back to confirm. Team We_larping, Aethermind 2026.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/i18n.js"></script>
 </head>
 <body>
-  <header class="topbar">
+  <header class="topbar on-photo">
     <a class="brand" href="index.html" aria-label="Ek Call home">
       <span class="brand-mark">এক</span>
-      <span class="brand-name">Ek Call <span class="bn">এক কল</span></span>
+      <span class="brand-name">Ek Call <span class="bn" style="color:#E9D48A">এক কল</span></span>
     </a>
-    <span class="chip">Aethermind 2026 · Agriculture track · SDG 2.3</span>
+    <span class="chip hide-sm"><span lang="bn">এথারমাইন্ড ২০২৬ · কৃষি ট্র্যাক · এসডিজি ২.৩</span><span lang="en">Aethermind 2026 · Agriculture track · SDG 2.3</span></span>
     <nav class="tabs">
-      <a class="tab" href="#how" style="text-decoration:none">How it works</a>
-      <a class="tab" href="#why" style="text-decoration:none">Why voice</a>
-      <a class="tab" href="app.html" aria-selected="true" style="text-decoration:none">Open prototype →</a>
+      <a class="tab" href="#how" style="text-decoration:none"><span lang="bn">কীভাবে কাজ করে</span><span lang="en">How it works</span></a>
+      <a class="tab" href="#voices" style="text-decoration:none"><span lang="bn">মাঠের কণ্ঠ</span><span lang="en">Voices</span></a>
     </nav>
+    <div class="top-actions">
+      <button class="btn sm lang-btn" data-lang-toggle>English</button>
+      <a class="btn sm primary" href="app.html" style="text-decoration:none"><span lang="bn">প্রোটোটাইপ খুলুন →</span><span lang="en">Open prototype →</span></a>
+    </div>
   </header>
 
-  <main>
-    <section class="hero">
+  <section class="photo-hero">
+    <div class="inner">
       <div>
-        <span class="chip sim">Round 1 prototype · simulated data</span>
-        <h1>Sell your harvest with <span class="bn">এক কল</span>, one phone call.</h1>
-        <p class="lead">Farmers in Bogura call one number and speak in Bangla. Ek Call’s voice agent writes down the crop, quantity, village and harvest date, finds a licensed buyer and a truck nearby, and calls everyone back to confirm. No app. No reading. Any phone.</p>
+        <span class="chip sim"><span lang="bn">রাউন্ড ১ প্রোটোটাইপ · সিমুলেটেড তথ্য</span><span lang="en">Round 1 prototype · simulated data</span></span>
+        <h1><span lang="bn">এক কলেই <em>ফসল বিক্রি</em>।</span><span lang="en">Sell your harvest with <em>one phone call</em>.</span></h1>
+        <p class="lead"><span lang="bn">বগুড়ার কৃষক একটি নম্বরে কল করে বাংলায় কথা বলেন। এক কলের ভয়েস এজেন্ট ফসল, পরিমাণ, গ্রাম আর তোলার দিন লিখে নেয়, কাছের লাইসেন্সধারী ক্রেতা ও ট্রাক খুঁজে দেয়, তারপর সবাইকে ফোন করে নিশ্চিত করে। অ্যাপ লাগে না, পড়তে হয় না, যেকোনো ফোনেই চলে।</span><span lang="en">Farmers in Bogura call one number and speak in Bangla. Ek Call’s voice agent writes down the crop, quantity, village and harvest date, finds a licensed buyer and a truck nearby, and calls everyone back to confirm. No app. No reading. Any phone.</span></p>
         <div class="cta">
-          <a class="btn primary lg" href="app.html?autoplay=1">▶ Watch a simulated call</a>
-          <a class="btn lg" href="#how">How it works</a>
+          <a class="btn primary lg" href="app.html?autoplay=1"><span lang="bn">▶ সিমুলেটেড কল দেখুন</span><span lang="en">▶ Watch a simulated call</span></a>
+          <a class="btn lg" href="#how"><span lang="bn">কীভাবে কাজ করে</span><span lang="en">How it works</span></a>
         </div>
       </div>
       <div class="card call-card">
-        <div class="eyebrow" style="margin-bottom:12px">A real-sounding call (simulated)</div>
+        <div class="eyebrow" style="margin-bottom:12px"><span lang="bn">একটি কল যেমন শোনায় (সিমুলেটেড)</span><span lang="en">What a call sounds like (simulated)</span></div>
         <div class="call-line b"><div class="bubble">কী ফসল বিক্রি করবেন?<small>What crop will you sell?</small></div></div>
         <div class="call-line f"><div class="bubble">আলু। ষাট মণের মতো।<small>Potato. About sixty maunds.</small></div></div>
         <div class="call-line b"><div class="bubble">কবে তুলবেন?<small>When will you harvest?</small></div></div>
         <div class="call-line f"><div class="bubble">এই শুক্রবার সকালে।<small>This Friday morning.</small></div></div>
         <div class="call-line b"><div class="bubble">ঠিক থাকলে ১ চাপুন।<small>Press 1 if this is correct.</small></div></div>
-        <div class="note" style="margin-top:14px">17 minutes later: a buyer at Tk 13/kg, an 11-tonne truck shared by 4 farmers, pickup Friday 7 am, weighed in kilograms.</div>
+        <div class="note" style="margin-top:14px"><span lang="bn">১৭ মিনিট পর: কেজি ১৩ টাকায় ক্রেতা, ৪ কৃষকের ভাগের একটি ১১ টনের ট্রাক, শুক্রবার সকাল ৭টায় মাল তোলা, ওজন কেজিতে।</span><span lang="en">17 minutes later: a buyer at Tk 13/kg, an 11-tonne truck shared by 4 farmers, pickup Friday 7 am, weighed in kilograms.</span></div>
       </div>
+    </div>
+    <span class="photo-credit"><span lang="bn">ছবি: দলের সংগ্রহ</span><span lang="en">Photo: team collection</span></span>
+  </section>
+
+  <main>
+    <section class="block" id="why" style="margin-top:44px">
+      <h2><span lang="bn">ফসল তোলার সময়ের সমস্যা</span><span lang="en">The problem at harvest time</span></h2>
+      <div class="stats">
+        <div class="card stat"><div class="v">¼–½</div><div class="d"><span lang="bn">ঢাকার খুচরা দামের এক-চতুর্থাংশ থেকে অর্ধেক কৃষকের হাতে আসে</span><span lang="en">of the Dhaka retail price reaches the farmer</span></div><div class="s">ADB 2020 (&lt;40%); Prothom Alo, 14 Mar 2026 (Tk 12 → Tk 60 brinjal); CPD 2026</div></div>
+        <div class="card stat"><div class="v">10%</div><div class="d"><span lang="bn">ফসলের দাম হাটে পাওয়া যায় না: প্রতি ৪০ কেজির মণে ২ কেজি “ঢলতা” + ২ কেজি খাজনা</span><span lang="en">of the crop goes unpaid at the haat: 2 kg “dhalta” + 2 kg toll per 40-kg maund</span></div><div class="s">Prothom Alo, 14 Mar 2026 (Mahasthan, Bogura)</div></div>
+        <div class="card stat"><div class="v">৳8</div><div class="d"><span lang="bn">২০২৫ সালের মন্দায় প্রতি কেজি আলুর দাম, অথচ উৎপাদন খরচ ১৪.৫–১৬ টাকা</span><span lang="en">per kg for potato in the 2025 glut, against a Tk 14.5–16 cost to grow</span></div><div class="s">The Daily Star, 15 Oct 2025</div></div>
+        <div class="card stat"><div class="v">33%</div><div class="d"><span lang="bn">মানুষের নিজের স্মার্টফোন আছে; গ্রামের ৫৬% প্রাপ্তবয়স্ক কার্যকরভাবে সাক্ষর</span><span lang="en">of people own a smartphone; 56% of rural adults are functionally literate</span></div><div class="s">BBS ICT survey 2024-25; BBS Literacy Assessment Survey 2023</div></div>
+      </div>
+      <p class="muted" style="max-width:860px;margin-top:-24px"><span lang="bn">ফসল তৈরি হলে বেশিরভাগ ক্ষুদ্র কৃষকের সামনে একজনই ক্রেতা, নিজের কোনো ট্রাক নেই। প্রায় সব পরিবারে ফোন আছে, কিন্তু অ্যাপ আর এসএমএস ধরে নেয় স্মার্টফোন ও পড়তে পারা। কৃষকদের জন্য যত বাংলা ভয়েস সেবা আমরা পেয়েছি, সবই শুধু পরামর্শ দেয়; কোনোটিই ফসল বিক্রি করে না।</span><span lang="en">When the crop is ready, most smallholders have one buyer and no truck of their own. Almost every household has a phone, but apps and SMS assume a smartphone and reading. Every Bangla voice service we found for farmers gives advice only. None of them sells a harvest.</span></p>
     </section>
 
-    <section class="block" id="why">
-      <h2>The problem at harvest time</h2>
-      <div class="stats">
-        <div class="card stat"><div class="v">¼–½</div><div class="d">of the Dhaka retail price reaches the farmer</div><div class="s">ADB 2020 (&lt;40%); Prothom Alo, Mar 2026 (Tk 12 brinjal in Bogura, Tk 60 in Dhaka); CPD 2026 markups</div></div>
-        <div class="card stat"><div class="v">10%</div><div class="d">of the crop goes unpaid at the haat (2 kg “dhalta” + 2 kg toll per 40-kg maund)</div><div class="s">Prothom Alo, 14 Mar 2026 (Mahasthan, Bogura)</div></div>
-        <div class="card stat"><div class="v">Tk 8</div><div class="d">per kg for potato in the 2025 glut, against a Tk 14.5–16 cost to grow</div><div class="s">Daily Star, 15 Oct 2025</div></div>
-        <div class="card stat"><div class="v">33%</div><div class="d">of people own a smartphone; 56% of rural adults are functionally literate</div><div class="s">BBS ICT survey 2024-25; BBS Literacy Assessment Survey 2023</div></div>
+    <section class="block" id="voices">
+      <h2><span lang="bn">মাঠের কণ্ঠ</span><span lang="en">Voices from the field</span></h2>
+      <p class="muted" style="margin:-8px 0 16px"><span lang="bn">সংবাদমাধ্যমে প্রকাশিত কৃষকের কথা ও তথ্য। উদ্ধৃতি মূল ইংরেজি প্রতিবেদন থেকে; বাংলা আমাদের অনুবাদ।</span><span lang="en">What farmers and officials told reporters. Quotes are verbatim from the English-language reports.</span></p>
+      <div class="voices">
+        <div class="card voice">
+          <q>Transport costs exceed the selling price, so what's the point?</q>
+          <div class="tr" lang="bn">“পরিবহন খরচই বিক্রির দামের চেয়ে বেশি, তাহলে লাভ কী?” <small>অনুবাদ</small></div>
+          <div class="who-q"><span lang="bn">গিয়াস উদ্দিন সরকার, টমেটোচাষি, মতলব উত্তর, চাঁদপুর</span><span lang="en">Gias Uddin Sarkar, tomato farmer, Matlab Uttar, Chandpur</span> · <a href="https://unb.com.bd/category/Special/tomato-farmers-in-chandpur-struggle-as-prices-plummet/156757" target="_blank" rel="noopener">UNB, 2 Apr 2025</a></div>
+        </div>
+        <div class="card voice">
+          <q>If I sell now, I'll only recover the cost of the bags.</q>
+          <div class="tr" lang="bn">“এখন বিক্রি করলে শুধু বস্তার খরচটাই উঠবে।” <small>অনুবাদ</small></div>
+          <div class="who-q"><span lang="bn">এমতাজ আলী, আলুচাষি, জীবনপুর গ্রাম</span><span lang="en">Emtaz Ali, potato farmer, Jibonpur village</span> · <a href="https://www.thedailystar.net/business/news/potato-farmers-left-lurch-prices-crash-4011241" target="_blank" rel="noopener">The Daily Star, 15 Oct 2025</a></div>
+        </div>
+        <div class="card voice dark">
+          <div class="rep"><span lang="bn">মহাস্থান হাটে এক টমেটোচাষি ১০ মণ দিয়ে দাম পেলেন ৯ মণের: ৮,০০০ টাকার জায়গায় ৭,২০০ টাকা।</span><span lang="en">At Mahasthan haat a tomato farmer delivered 10 maunds and was paid for 9: Tk 7,200 instead of Tk 8,000.</span></div>
+          <div class="who-q"><span lang="bn">প্রতিবেদন, বগুড়া–ঢাকা সবজির পথ</span><span lang="en">Reported, Bogura–Dhaka vegetable route</span> · <a href="https://en.prothomalo.com/bangladesh/3nhm2hsv6z" target="_blank" rel="noopener">Prothom Alo, 14 Mar 2026</a></div>
+        </div>
+        <div class="card voice">
+          <div class="rep"><span lang="bn">সরকারি কৃষি কল সেন্টারের (১৬১২৩) কর্মকর্তারা আঞ্চলিক ভাষার সীমাবদ্ধতাসহ নানা কারণে এখন মূলত ঢাকার কৃষকদের উত্তর দিতে পারেন।</span><span lang="en">Officers at the government’s Krishi Call Centre (16123) “are only able to respond to farmers in Dhaka due to several factors like dialect restrictions”.</span></div>
+          <div class="who-q"><span lang="bn">কৃষি তথ্য সার্ভিসের পরিচালকের বক্তব্য, প্রতিবেদকের ভাষায়</span><span lang="en">AIS director, as reported</span> · <a href="https://www.dhakatribune.com/bangladesh/agriculture/345509/farmers%E2%80%99-friend-krishi-call-centre-struggling-to" target="_blank" rel="noopener">Dhaka Tribune, 3 May 2024</a></div>
+        </div>
       </div>
-      <p class="muted" style="max-width:820px;margin-top:-24px">When the crop is ready, most smallholders have one buyer and no truck of their own. Almost every household has a phone, but apps and SMS assume a smartphone and reading. Every Bangla voice service we found for farmers gives advice only. None of them sells a harvest.</p>
     </section>
 
     <section class="block" id="how">
-      <h2>How it works</h2>
+      <h2><span lang="bn">কীভাবে কাজ করে</span><span lang="en">How it works</span></h2>
       <div class="steps">
-        <div class="card step"><div class="n">1</div><h3>The farmer calls</h3><p>Any phone, in everyday Bangla. One question at a time: crop, maunds, union and village, harvest day, asking price.</p></div>
-        <div class="card step"><div class="n">2</div><h3>Read back, press 1</h3><p>The agent repeats everything in kilograms and the farmer confirms on the keypad. No typing, no reading.</p></div>
-        <div class="card step"><div class="n">3</div><h3>Pool and match</h3><p>Small lots nearby are pooled into one full truck. Licensed buyers are ranked by price, then distance.</p></div>
-        <div class="card step"><div class="n">4</div><h3>Everyone gets a call</h3><p>The buyer and the driver each press 1. The farmer gets a call with the price, pickup time and kg weighing.</p></div>
+        <div class="card step"><div class="n">1</div><h3><span lang="bn">কৃষক কল করেন</span><span lang="en">The farmer calls</span></h3><p><span lang="bn">যেকোনো ফোন থেকে, রোজকার বাংলায়। এক এক করে প্রশ্ন: ফসল, কত মণ, ইউনিয়ন ও গ্রাম, তোলার দিন, চাওয়া দাম। মাঠকর্মীও হাটে বসে লট লিখে দিতে পারেন।</span><span lang="en">Any phone, in everyday Bangla. One question at a time: crop, maunds, union and village, harvest day, asking price. The field agent can also enter lots at the haat.</span></p></div>
+        <div class="card step"><div class="n">2</div><h3><span lang="bn">শুনিয়ে দেওয়া, ১ চাপা</span><span lang="en">Read back, press 1</span></h3><p><span lang="bn">এজেন্ট সব কেজিতে পড়ে শোনায়, কৃষক কীপ্যাডে নিশ্চিত করেন। টাইপ বা পড়া লাগে না।</span><span lang="en">The agent repeats everything in kilograms and the farmer confirms on the keypad. No typing, no reading.</span></p></div>
+        <div class="card step"><div class="n">3</div><h3><span lang="bn">একত্র ও মিলান</span><span lang="en">Pool and match</span></h3><p><span lang="bn">কাছের ছোট লট মিলে একটি পূর্ণ ট্রাক। ক্রেতারা চাহিদা জানান; লাইসেন্সধারী ক্রেতা বাছাই হয় দাম, তারপর দূরত্ব দেখে।</span><span lang="en">Small lots nearby are pooled into one full truck. Buyers post demands; licensed buyers are ranked by price, then distance.</span></p></div>
+        <div class="card step"><div class="n">4</div><h3><span lang="bn">সবাই কল পান</span><span lang="en">Everyone gets a call</span></h3><p><span lang="bn">ক্রেতা আর চালক ১ চেপে রাজি হন। কৃষক কল পান দাম, মাল তোলার সময় আর কেজিতে ওজনের কথা জানিয়ে।</span><span lang="en">The buyer and the driver each press 1. The farmer gets a call with the price, pickup time and kg weighing.</span></p></div>
       </div>
     </section>
 
     <section class="block">
-      <h2>Who it serves</h2>
+      <h2><span lang="bn">কারা লাভবান</span><span lang="en">Who it serves</span></h2>
       <div class="who3">
-        <div class="card who-card"><h3>Farmers · free</h3><ul><li>A second buyer when the crop is ready</li><li>A truck without personal contacts</li><li>Weighed in kg, paid at loading</li></ul></div>
-        <div class="card who-card"><h3>Buyers · 1% of the sale</h3><ul><li>Pre-pooled full truckloads</li><li>Lots confirmed by the farmer, with harvest dates</li><li>One phone call to accept</li></ul></div>
-        <div class="card who-card"><h3>Truckers · Tk 500 per booking</h3><ul><li>Full loads booked ahead</li><li>Return loads instead of empty trips</li><li>Confirm by pressing 1</li></ul></div>
+        <div class="card who-card"><h3><span lang="bn">কৃষক · বিনামূল্যে</span><span lang="en">Farmers · free</span></h3><ul><li><span lang="bn">ফসল তৈরি হলেই দ্বিতীয় ক্রেতা</span><span lang="en">A second buyer when the crop is ready</span></li><li><span lang="bn">পরিচিতি ছাড়াই ট্রাক</span><span lang="en">A truck without personal contacts</span></li><li><span lang="bn">কেজিতে ওজন, মাল তোলার সময় টাকা</span><span lang="en">Weighed in kg, paid at loading</span></li></ul></div>
+        <div class="card who-card"><h3><span lang="bn">ক্রেতা · বিক্রির ১%</span><span lang="en">Buyers · 1% of the sale</span></h3><ul><li><span lang="bn">আগে থেকেই একত্র করা পূর্ণ ট্রাকলোড</span><span lang="en">Pre-pooled full truckloads</span></li><li><span lang="bn">কৃষকের নিশ্চিত করা লট, তোলার তারিখসহ</span><span lang="en">Lots confirmed by the farmer, with harvest dates</span></li><li><span lang="bn">এক কলেই রাজি হওয়া</span><span lang="en">One phone call to accept</span></li></ul></div>
+        <div class="card who-card"><h3><span lang="bn">ট্রাক · বুকিংয়ে ৳৫০০</span><span lang="en">Truckers · Tk 500 per booking</span></h3><ul><li><span lang="bn">আগে থেকে বুক করা পূর্ণ লোড</span><span lang="en">Full loads booked ahead</span></li><li><span lang="bn">খালি না ফিরে ফিরতি লোড</span><span lang="en">Return loads instead of empty trips</span></li><li><span lang="bn">১ চেপে নিশ্চিত</span><span lang="en">Confirm by pressing 1</span></li></ul></div>
       </div>
     </section>
 
     <section class="block">
-      <h2>Pilot</h2>
-      <div class="card card-b" style="padding:20px">
-        <p style="margin:0 0 8px"><b>Bogura district, Shibganj upazila (Mahasthan haat catchment), potato, January–March 2027.</b> The harvest runs from January to early March, and Bogura grows 1.2–1.33 million tonnes a year against about 450,000 tonnes of cold storage, so most of the crop has to be sold and trucked at harvest (BSS, Dec 2025; Bonik Barta, Feb 2026).</p>
-        <p class="muted" style="margin:0">Ek Call is a dispatcher: it never buys produce, prepays trips or lends money. Buyers pay farmers directly at pickup. This prototype is a static frontend with simulated data; under Aethermind rules, the voice agent and matching engine are built from 11 December 2026.</p>
+      <h2><span lang="bn">পাইলট</span><span lang="en">Pilot</span></h2>
+      <div class="card pilot-card">
+        <img src="assets/img/potatoes.webp" alt="Potatoes" loading="lazy">
+        <div>
+          <p style="margin:0 0 8px"><b><span lang="bn">বগুড়া জেলা, শিবগঞ্জ উপজেলা (মহাস্থান হাট এলাকা), আলু, জানুয়ারি–মার্চ ২০২৭।</span><span lang="en">Bogura district, Shibganj upazila (Mahasthan haat catchment), potato, January–March 2027.</span></b> <span lang="bn">আলু তোলা চলে জানুয়ারি থেকে মার্চের শুরু পর্যন্ত। বগুড়ায় বছরে ১২–১৩.৩ লাখ টন আলু হয়, অথচ হিমাগারে জায়গা প্রায় ৪.৫ লাখ টনের, তাই বেশিরভাগ ফসল তোলার সময়েই বিক্রি করে ট্রাকে পাঠাতে হয় (বাসস, ডিসেম্বর ২০২৫; বণিক বার্তা, ফেব্রুয়ারি ২০২৬)।</span><span lang="en">The harvest runs from January to early March, and Bogura grows 1.2–1.33 million tonnes a year against about 450,000 tonnes of cold storage, so most of the crop has to be sold and trucked at harvest (BSS, Dec 2025; Bonik Barta, Feb 2026).</span></p>
+          <p class="muted" style="margin:0"><span lang="bn">এক কল একজন ডিসপ্যাচার: কখনো ফসল কেনে না, ট্রিপের টাকা আগে দেয় না, ঋণ দেয় না। ক্রেতা মাল তোলার সময় কৃষককে সরাসরি টাকা দেন। এই প্রোটোটাইপ সিমুলেটেড তথ্যসহ একটি স্ট্যাটিক ফ্রন্টএন্ড; এথারমাইন্ডের নিয়ম অনুযায়ী ভয়েস এজেন্ট ও মিলান ইঞ্জিন তৈরি হবে ১১ ডিসেম্বর ২০২৬ থেকে।</span><span lang="en">Ek Call is a dispatcher: it never buys produce, prepays trips or lends money. Buyers pay farmers directly at pickup. This prototype is a static frontend with simulated data; under Aethermind rules, the voice agent and matching engine are built from 11 December 2026.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2><span lang="bn">দল · We_larping</span><span lang="en">Team · We_larping</span></h2>
+      <div class="team">
+        <div class="card"><div class="ini">FL</div><div><b><span lang="bn">ফারহান লাবিব করিম</span><span lang="en">Farhan Labib Karim</span></b><div class="small muted"><span lang="bn">দলনেতা</span><span lang="en">Team lead</span></div></div></div>
+        <div class="card"><div class="ini">SA</div><div><b><span lang="bn">শরিফ মো. আরেফিন</span><span lang="en">Sharif Md. Arefin</span></b><div class="small muted"><span lang="bn">ডিজাইন ও মাঠকর্মী</span><span lang="en">Design &amp; field agent</span></div></div></div>
       </div>
     </section>
   </main>
 
   <footer class="site">
-    <span>Ek Call · Team We_larping · Aethermind 2026 (BRAC University Computer Club)</span>
-    <span><a href="app.html">Open the dispatcher prototype →</a></span>
+    <span>Ek Call · Team We_larping · <span lang="bn">এথারমাইন্ড ২০২৬ (ব্র্যাক ইউনিভার্সিটি কম্পিউটার ক্লাব)</span><span lang="en">Aethermind 2026 (BRAC University Computer Club)</span></span>
+    <span><a href="app.html"><span lang="bn">ডিসপ্যাচার প্রোটোটাইপ খুলুন →</span><span lang="en">Open the dispatcher prototype →</span></a></span>
   </footer>
 </body>
 </html>

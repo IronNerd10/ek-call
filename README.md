@@ -2,25 +2,28 @@
 
 **One phone call turns a farmer's harvest into a confirmed buyer and a truck.**
 
-Team **We_larping** · Aethermind 2026 (BRAC University Computer Club) · Agriculture track · UN SDG target **2.3**
+Team **We_larping**, made up of Farhan Labib Karim (lead) and Sharif Md. Arefin (design and field agent), built this for Aethermind 2026 (BRAC University Computer Club), Agriculture track, UN SDG target **2.3**.
 
 **Live prototype:** https://labib98989.github.io/ek-call/
 
-Open the [dispatcher dashboard](https://labib98989.github.io/ek-call/app.html) and press **▶ Play simulated call**.
+Open the [dispatcher dashboard](https://labib98989.github.io/ek-call/app.html) and press **▶ Play simulated call**. The interface is **Bangla-first**; the **English** button is at the top right.
 
 ## The problem
 
 At harvest, a smallholder in Bangladesh usually has one buyer and no truck.
+
 - **Price:** farmers get about a quarter to a half of the Dhaka retail price. In March 2026, brinjal sold for Tk 12/kg at Mahasthan haat in Bogura and Tk 60/kg in Dhaka the next morning (Prothom Alo, 14 Mar 2026).
 - **Deductions:** about 10% of the crop goes unpaid at the haat as weight deductions.
 - **Phones and literacy:** 99% of households have a phone, but only 33% of people own a smartphone (BBS 2024-25), and only 56% of rural adults are functionally literate (BBS 2023).
 - **Existing services:** every Bangla voice service for farmers that we found gives advice only. None of them sells a harvest.
 
+> "Transport costs exceed the selling price, so what's the point?" (Gias Uddin Sarkar, tomato farmer, Chandpur, to [UNB](https://unb.com.bd/category/Special/tomato-farmers-in-chandpur-struggle-as-prices-plummet/156757), 2 Apr 2025)
+
 ## How Ek Call works
 
-1. **The farmer calls** from any phone and speaks naturally in Bangla. The voice agent asks one question at a time: crop, maunds, union and village, harvest day, asking price.
+1. **The farmer calls** from any phone and speaks naturally in Bangla. The voice agent asks one question at a time: crop, maunds, union and village, harvest day, asking price. Alternatively, a **field agent** at the haat enters the lot for them.
 2. **Read-back:** the agent repeats the listing in kilograms, and the farmer confirms by pressing **1**.
-3. **Pool and match:** nearby small lots are pooled into one full truckload. Licensed buyers are ranked by price, then by distance.
+3. **Pool and match:** buyers post their demands. Nearby small lots are pooled into one full truckload, and licensed buyers are ranked by price, then by distance.
 4. **Outbound calls:** the buyer and the truck driver each press **1** to accept. Every farmer then gets a confirmation call with the price, the pickup time and the weight in kilograms.
 
 Farmers pay nothing. Buyers pay 1% of the sale and truckers pay Tk 500 per booking. Ek Call never buys crops, prepays trips or holds money.
@@ -29,16 +32,31 @@ Farmers pay nothing. Buyers pay 1% of the sale and truckers pay Tk 500 per booki
 
 This is the **static frontend prototype** for the preliminary round. Everything runs in the browser with **simulated data**. Under the Aethermind 2026 rules, backend, database and AI code are written only from **11 December 2026, 12:00 PM**.
 
-| File | What it is |
+| Page / tab | What you can do |
 |---|---|
-| `index.html` | Landing page: the problem, how it works, who pays |
-| `app.html` | Dispatcher dashboard: a scripted Bangla call, the listing, pooling, buyer and truck matching, the loop timeline, plus Listings (map), Network and Impact (SDG KPIs) tabs |
-| `assets/app.js` | The scripted simulation and the static data (no network calls besides map tiles and fonts) |
+| `index.html` | Photo-led landing page: the problem, **voices from the field** (quotes from news reports), how it works, who pays, pilot, team |
+| Live call | Watch a scripted Bangla call become a confirmed buyer and truck, with English subtitles |
+| Lots & map | **Add a lot as the field agent** (maund or kg, union, harvest date); search; see lots on the map |
+| Buyer demand | **Add a buyer demand** (crop, quantity, price, destination, date, licence check); open it in Pool & match |
+| Pool & match | Pick a demand and a truck, **tick lots to fill the truck**; load, sale value and fees update live; send simulated confirmation calls |
+| Network | Licensed buyers, trucks with return-load needs, and the field agent |
+| Impact | SDG 2.3 baseline and the pilot KPIs, all logged automatically by the call system |
+
+- **Storage:** lots, demands and matches you add are saved in **this browser only** (`localStorage`). **↺ Reset demo** restores the seed data, and phone numbers are stored masked.
+- **Run locally:** open `index.html`, or serve the folder with `python -m http.server`. Use a server if your browser blocks `localStorage` on `file://` pages.
+- **Shortcuts on the Live call tab:** **Space** plays or pauses, **→** steps forward, **R** resets.
+- **Useful URLs:**
+  - `app.html?autoplay=1` starts the call automatically.
+  - `?lang=en` opens in English.
+
+| File | Purpose |
+|---|---|
+| `assets/i18n.js` | Bangla/English toggle (Bangla by default; the choice is remembered) |
+| `assets/data.js` | Simulated seed data: unions, lots, demands, trucks |
+| `assets/store.js` | Browser-only storage and reset |
+| `assets/app.js` | Live call simulation, forms, pool & match logic |
 | `assets/styles.css` | Styles |
-
-To run it locally, open `index.html` in a browser, or serve the folder with `npx serve .`.
-
-Dashboard shortcuts: **Space** plays or pauses, **→** steps forward, **R** resets. `app.html?autoplay=1` starts the call automatically.
+| `assets/img/` | `farmers.webp` from the team's collection, used with permission; crop images |
 
 ## Planned architecture (built from 11 Dec)
 
@@ -54,11 +72,11 @@ Dashboard shortcuts: **Space** plays or pauses, **→** steps forward, **R** res
 
 ## Pilot
 
-Shibganj upazila, Bogura (the Mahasthan haat catchment), with potato, January–March 2027. The pilot targets and how they are measured are on the **Impact** tab.
+Shibganj upazila, Bogura (the Mahasthan haat catchment), with potato, January–March 2027.
 
 ## Data note
 
-All people, phone numbers, prices and map positions in the prototype are invented for illustration. The statistics on the landing page are cited to their sources.
+All people, phone numbers, prices and map positions in the prototype are invented for illustration. The statistics and quotes on the landing page are cited to their sources.
 
 ## License
 
