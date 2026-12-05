@@ -684,6 +684,7 @@
     while (idx < n) runNext();
     clearInterval(timerHandle);
     if (ui.callState.classList.contains("live")) ui.timer.textContent = "0:38";
+    $$("#keypad .key.hit, .slot.flash").forEach((k) => k.classList.remove("hit", "flash"));
     scrollDown();
   }
 })();
