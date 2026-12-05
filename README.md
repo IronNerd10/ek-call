@@ -8,6 +8,14 @@ Team **We_larping**, made up of Farhan Labib Karim (lead) and Sharif Md. Arefin 
 
 Open the [dispatcher dashboard](https://labib98989.github.io/ek-call/app.html) and press **▶ Play simulated call**. The interface is **Bangla-first**; the **English** button is at the top right.
 
+## Documents
+
+| Document | Link |
+|---|---|
+| Pitch deck (7 slides, PDF) | [docs/Ek_Call_We_larping_Pitch_Deck.pdf](docs/Ek_Call_We_larping_Pitch_Deck.pdf) |
+| 3-minute pitch video script (follows the website flow) | [docs/Video_Script.md](docs/Video_Script.md) |
+| Research report: problem evidence, competitors, technology, market sizing, regulation, SDG, field kit (every figure sourced and dated) | [docs/Research_Report.md](docs/Research_Report.md) |
+
 ## The problem
 
 At harvest, a smallholder in Bangladesh usually has one buyer and no truck.
@@ -34,7 +42,7 @@ This is the **static frontend prototype** for the preliminary round. Everything 
 
 | Page / tab | What you can do |
 |---|---|
-| `index.html` | Photo-led landing page: the problem, **voices from the field** (quotes from news reports), how it works, who pays, pilot, team |
+| `index.html` | Photo-led landing page: the problem, **voices from the field** (quotes from news reports), how it works, **how it's built** (planned architecture, accuracy, cost, privacy), who pays, pilot and roadmap, team |
 | Live call | Watch a scripted Bangla call become a confirmed buyer and truck, with English subtitles |
 | Lots & map | **Add a lot as the field agent** (maund or kg, union, harvest date); search; see lots on the map |
 | Buyer demand | **Add a buyer demand** (crop, quantity, price, destination, date, licence check); open it in Pool & match |

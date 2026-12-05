@@ -29,6 +29,7 @@
     <nav class="tabs">
       <a class="tab" href="#how" style="text-decoration:none"><span lang="bn">কীভাবে কাজ করে</span><span lang="en">How it works</span></a>
       <a class="tab" href="#voices" style="text-decoration:none"><span lang="bn">মাঠের কণ্ঠ</span><span lang="en">Voices</span></a>
+      <a class="tab" href="#tech" style="text-decoration:none"><span lang="bn">কীভাবে তৈরি</span><span lang="en">How it’s built</span></a>
     </nav>
     <div class="top-actions">
       <button class="btn sm lang-btn" data-lang-toggle>English</button>
@@ -107,6 +108,28 @@
       </div>
     </section>
 
+    <section class="block" id="tech">
+      <h2><span lang="bn">কীভাবে তৈরি</span><span lang="en">How it’s built</span></h2>
+      <p class="muted" style="margin:-8px 0 16px"><span lang="bn">রাউন্ড ১-এ প্রবাহটি সিমুলেটেড। এথারমাইন্ডের নিয়মে ১১ ডিসেম্বর থেকে আমরা এটিই তৈরি করব, ১০ দিনে।</span><span lang="en">Round 1 shows a simulated flow. This is what we build in 10 days from 11 December, under Aethermind rules.</span></p>
+      <div class="pipeline">
+        <div class="card pipe"><div class="pn">1</div><h3><span lang="bn">ফোন লাইন</span><span lang="en">Phone line</span></h3><p><span lang="bn">স্থানীয় ০৯ নম্বর (IPTSP, SIP)। বিকল্প: মিসড কল, তারপর আমরাই কল করি।</span><span lang="en">Local 09 number (IPTSP, SIP). Fallback: missed call, then we call back.</span></p></div>
+        <div class="card pipe"><div class="pn">2</div><h3><span lang="bn">কথা → লেখা</span><span lang="en">Speech → text</span></h3><p><span lang="bn">Sarvam বা Soniox বাংলা স্ট্রিমিং: ২০২৬ সালের এক স্বাধীন বাংলা বেঞ্চমার্কে সেরা দুটি (~২০% WER)।</span><span lang="en">Sarvam or Soniox Bangla streaming: top two in an independent 2026 Bangla benchmark (~20% WER).</span></p></div>
+        <div class="card pipe"><div class="pn">3</div><h3><span lang="bn">কথোপকথন</span><span lang="en">Dialogue</span></h3><p><span lang="bn">একটি এলএলএম নির্দিষ্ট ধাপের ভেতরে শুধু পাঁচটি তথ্য ভরে: ফসল, কেজি, ইউনিয়ন, তারিখ, দাম (Pipecat)।</span><span lang="en">An LLM fills just five fields inside a fixed state machine: crop, kg, union, date, price (Pipecat).</span></p></div>
+        <div class="card pipe"><div class="pn">4</div><h3><span lang="bn">লেখা → কথা</span><span lang="en">Text → speech</span></h3><p><span lang="bn">Bulbul বা Azure bn-BD কণ্ঠ; নির্দিষ্ট বাক্যগুলো আগে থেকে রেকর্ড করা।</span><span lang="en">Bulbul or Azure bn-BD voices; fixed prompts pre-recorded.</span></p></div>
+        <div class="card pipe"><div class="pn">5</div><h3><span lang="bn">মিলান</span><span lang="en">Matching</span></h3><p><span lang="bn">FastAPI + PostgreSQL/PostGIS: ফসল, দূরত্ব, ধারণক্ষমতা ও তারিখ দেখে লট একত্র করে ট্রাক পূর্ণ করে।</span><span lang="en">FastAPI + PostgreSQL/PostGIS: crop, distance, capacity and date; pools lots to fill a truck.</span></p></div>
+        <div class="card pipe"><div class="pn">6</div><h3><span lang="bn">ফিরতি কল</span><span lang="en">Calls out</span></h3><p><span lang="bn">ক্রেতা → চালক → কৃষক, সবাই ১ চেপে রাজি। উত্তর না এলে দুবার চেষ্টা, তারপর পরের জন।</span><span lang="en">Buyer → driver → farmers, each presses 1. Two retries, then the next candidate.</span></p></div>
+      </div>
+      <div class="who3" style="margin-top:14px">
+        <div class="card who-card"><h3><span lang="bn">নির্ভুলতা নকশাতেই</span><span lang="en">Accuracy by design</span></h3><ul><li><span lang="bn">প্রতি ধাপে একটি প্রশ্ন</span><span lang="en">One question per turn</span></li><li><span lang="bn">সীমিত শব্দতালিকা: ফসল ও ৪,৫৪০টি ইউনিয়নের নাম</span><span lang="en">Closed vocabulary: crops and 4,540 union names</span></li><li><span lang="bn">শুনিয়ে দেওয়া + কীপ্যাডে নিশ্চিত, দরকারে মানুষ</span><span lang="en">Read-back + keypad confirm, human fallback</span></li></ul></div>
+        <div class="card who-card"><h3><span lang="bn">খরচ</span><span lang="en">Cost</span></h3><ul><li><span lang="bn">৩ মিনিটের কলে ~১০–৩২ টাকা</span><span lang="en">~Tk 10–32 per 3-minute call</span></li><li><span lang="bn">পুরো ৪-কলের লুপে ~২০–৬০ টাকা</span><span lang="en">~Tk 20–60 for a full 4-call loop</span></li><li><span lang="bn">ফোনের খরচই বেশি, এআই নয়</span><span lang="en">Phone minutes cost more than the AI</span></li></ul></div>
+        <div class="card who-card"><h3><span lang="bn">গোপনীয়তা</span><span lang="en">Privacy</span></h3><ul><li><span lang="bn">প্রতিটি কলের শুরুতে সম্মতি</span><span lang="en">Consent at the start of every call</span></li><li><span lang="bn">লেখা হয়ে গেলে অডিও মুছে ফেলা</span><span lang="en">Audio deleted after transcription</span></li><li><span lang="bn">শুধু ইউনিয়ন বা গ্রাম, জিপিএস নয়</span><span lang="en">Union or village only, never GPS</span></li></ul></div>
+      </div>
+      <div class="cta" style="margin-top:18px">
+        <a class="btn primary lg" href="app.html?autoplay=1"><span lang="bn">▶ পুরো প্রক্রিয়াটি দেখুন</span><span lang="en">▶ Watch it happen</span></a>
+        <a class="btn lg" href="app.html#match"><span lang="bn">নিজে একটি ট্রাক মিলিয়ে দেখুন</span><span lang="en">Try filling a truck yourself</span></a>
+      </div>
+    </section>
+
     <section class="block">
       <h2><span lang="bn">কারা লাভবান</span><span lang="en">Who it serves</span></h2>
       <div class="who3">
@@ -125,6 +148,12 @@
           <p class="muted" style="margin:0"><span lang="bn">এক কল একজন ডিসপ্যাচার: কখনো ফসল কেনে না, ট্রিপের টাকা আগে দেয় না, ঋণ দেয় না। ক্রেতা মাল তোলার সময় কৃষককে সরাসরি টাকা দেন। এই প্রোটোটাইপ সিমুলেটেড তথ্যসহ একটি স্ট্যাটিক ফ্রন্টএন্ড; এথারমাইন্ডের নিয়ম অনুযায়ী ভয়েস এজেন্ট ও মিলান ইঞ্জিন তৈরি হবে ১১ ডিসেম্বর ২০২৬ থেকে।</span><span lang="en">Ek Call is a dispatcher: it never buys produce, prepays trips or lends money. Buyers pay farmers directly at pickup. This prototype is a static frontend with simulated data; under Aethermind rules, the voice agent and matching engine are built from 11 December 2026.</span></p>
         </div>
       </div>
+      <div class="roadmap">
+        <div class="rm now"><span class="rm-when"><span lang="bn">জানু–মার্চ ২০২৭</span><span lang="en">Jan–Mar 2027</span></span><b><span lang="bn">বগুড়া, শিবগঞ্জ · আলু</span><span lang="en">Bogura, Shibganj · potato</span></b><span class="rm-what"><span lang="bn">১ জন মাঠকর্মী, ৫–১০ ক্রেতা, ৩+ ট্রাক</span><span lang="en">1 field agent, 5–10 buyers, 3+ trucks</span></span></div>
+        <div class="rm"><span class="rm-when">2027</span><b><span lang="bn">বগুড়ার শীতের সবজি, তারপর যশোর</span><span lang="en">Bogura winter vegetables, then Jashore</span></b><span class="rm-what"><span lang="bn">দেশের সবচেয়ে বড় সবজির জেলা</span><span lang="en">the largest vegetable district</span></span></div>
+        <div class="rm"><span class="rm-when">2028</span><b><span lang="bn">রংপুর–দিনাজপুরের আলু, রাজশাহীর আম</span><span lang="en">Rangpur–Dinajpur potato, Rajshahi mango</span></b><span class="rm-what"><span lang="bn">৪–৫টি জেলা</span><span lang="en">4–5 districts</span></span></div>
+        <div class="rm"><span class="rm-when"><span lang="bn">এরপর</span><span lang="en">Next</span></span><b><span lang="bn">ফোনে কম্বাইন হারভেস্টার বুকিং</span><span lang="en">Combine-harvester booking by phone</span></b><span class="rm-what"><span lang="bn">৩৫,০০০+ ভর্তুকির যন্ত্র</span><span lang="en">35,000+ subsidised machines</span></span></div>
+      </div>
     </section>
 
     <section class="block">
@@ -138,7 +167,7 @@
 
   <footer class="site">
     <span>Ek Call · Team We_larping · <span lang="bn">এথারমাইন্ড ২০২৬ (ব্র্যাক ইউনিভার্সিটি কম্পিউটার ক্লাব)</span><span lang="en">Aethermind 2026 (BRAC University Computer Club)</span></span>
-    <span><a href="app.html"><span lang="bn">ডিসপ্যাচার প্রোটোটাইপ খুলুন →</span><span lang="en">Open the dispatcher prototype →</span></a></span>
+    <span class="foot-links"><a href="docs/Ek_Call_We_larping_Pitch_Deck.pdf" target="_blank" rel="noopener"><span lang="bn">পিচ ডেক (PDF)</span><span lang="en">Pitch deck (PDF)</span></a> · <a href="https://github.com/Labib98989/ek-call" target="_blank" rel="noopener">GitHub</a> · <a href="app.html"><span lang="bn">ডিসপ্যাচার প্রোটোটাইপ খুলুন →</span><span lang="en">Open the dispatcher prototype →</span></a></span>
   </footer>
 </body>
 </html>
