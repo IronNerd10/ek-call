@@ -13,7 +13,7 @@ Open the [dispatcher dashboard](https://labib98989.github.io/ek-call/app.html) a
 | Document | Link |
 |---|---|
 | Pitch deck (7 slides, PDF) | [docs/Ek_Call_We_larping_Pitch_Deck.pdf](docs/Ek_Call_We_larping_Pitch_Deck.pdf) |
-| 3-minute pitch video script (follows the website flow) | [docs/Video_Script.md](docs/Video_Script.md) |
+| Prototype demonstration (working frontend walkthrough) | [Prototype Demonstration](docs/Prototype_Demo.md) |
 | Research report: problem evidence, competitors, technology, market sizing, regulation, SDG, field kit (every figure sourced and dated) | [docs/Research_Report.md](docs/Research_Report.md) |
 
 ## The problem
