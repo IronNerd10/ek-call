@@ -16,6 +16,8 @@ Open the [dispatcher dashboard](https://labib98989.github.io/ek-call/app.html) a
 | Prototype demonstration (working frontend walkthrough) | [Prototype Demonstration](docs/Prototype_Demo.md) |
 | Research report: problem evidence, competitors, technology, market sizing, regulation, SDG, field kit (every figure sourced and dated) | [docs/Research_Report.md](docs/Research_Report.md) |
 
+**Prototype demonstration:** [Watch on YouTube](https://youtu.be/FH0Fj6lhTJ0)
+
 ## The problem
 
 At harvest, a smallholder in Bangladesh usually has one buyer and no truck.
